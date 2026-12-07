@@ -9,7 +9,7 @@ let
     module ? config
     && module ? options
     && (
-      if forwardsImports then builtins.isList (module.imports or null) else (module.imports or [ ]) == [ ]
+      if forwardsImports then builtins.isList (module.imports or [ ]) else (module.imports or [ ]) == [ ]
     )
     && (module.disabledModules or [ ]) == [ ]
     && (module.freeformType or null) == null;
@@ -304,6 +304,16 @@ assert portModule true {
   options = { };
   imports = [ { } ];
 };
+assert portModule true {
+  config = { };
+  options = { };
+};
+assert
+  !(portModule true {
+    config = { };
+    options = { };
+    imports = null;
+  });
 assert
   !(portModule false {
     config = { };

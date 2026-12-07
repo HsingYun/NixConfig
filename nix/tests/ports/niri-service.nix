@@ -99,8 +99,10 @@ assert lib.all (h: lib.all (a: a.assertion) h.assertions) [
   original
   delegated
 ];
+# Home Manager resolves both text and source declarations to a source path.
 assert
-  original.xdg.configFile."niri/config.kdl".text == delegated.xdg.configFile."niri/config.kdl".text;
+  toString original.xdg.configFile."niri/config.kdl".source
+  == toString delegated.xdg.configFile."niri/config.kdl".source;
 assert original.systemd.user.packages == delegated.systemd.user.packages;
 assert
   lib.sort builtins.lessThan (map toString original.home.packages)

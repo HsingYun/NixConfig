@@ -31,7 +31,8 @@ let
 in
 {
   disabledModules = [ "services/window-managers/niri.nix" ];
-  inherit (upstream) imports options;
+  imports = upstream.imports or [ ];
+  inherit (upstream) options;
   config = lib.mkMerge [
     upstream.config
     (lib.mkIf cfg.enable {
