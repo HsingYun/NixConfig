@@ -50,14 +50,18 @@ let
     { pkgs, ... }: { software.packageOverrides.niri = pkgs.niri; }
   );
   keyringOverride = arch { desktop.keyring.enable = true; } (
-    { pkgs, ... }: { software.packageOverrides.gnome-keyring = pkgs.gnome-keyring; }
+    { pkgs, ... }: {
+      software.packageOverrides.gnome-keyring = pkgs.gnome-keyring.override { useWrappedDaemon = true; };
+    }
   );
   nixosKeyring = build {
     features = allOff // {
       keyring = true;
     };
     homeConfig = { pkgs, ... }: {
-      software.packageOverrides.gnome-keyring = pkgs.gnome-keyring.override { useWrappedDaemon = false; };
+      software.packageOverrides.gnome-keyring = pkgs.gnome-keyring.overrideAttrs {
+        pname = "custom-gnome-keyring";
+      };
     };
   };
   rejects =

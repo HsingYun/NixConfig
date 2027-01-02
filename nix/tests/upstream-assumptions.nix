@@ -234,20 +234,23 @@ let
 
     # HM accepts autostart enable/entries and generates the corresponding XDG file.
     "hm.xdg.autostart" =
-      let
-        config =
-          (home [
-            {
-              xdg.autostart = {
-                enable = true;
-                entries = [ "/upstream-probe.desktop" ];
-              };
-            }
-          ]).config;
-      in
-      config.xdg.autostart.enable
-      && config.xdg.autostart.entries == [ "/upstream-probe.desktop" ]
-      && lib.hasPrefix "/" (toString config.xdg.configFile.autostart.source);
+      !pkgs.stdenv.hostPlatform.isLinux
+      || (
+        let
+          config =
+            (home [
+              {
+                xdg.autostart = {
+                  enable = true;
+                  entries = [ "/upstream-probe.desktop" ];
+                };
+              }
+            ]).config;
+        in
+        config.xdg.autostart.enable
+        && config.xdg.autostart.entries == [ "/upstream-probe.desktop" ]
+        && lib.hasPrefix "/" (toString config.xdg.configFile.autostart.source)
+      );
 
     # Ordinary host definitions override the framework's stronger defaults (900).
     "nixpkgs.priority.host-over-platform" =

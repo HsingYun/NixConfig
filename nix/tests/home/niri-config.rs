@@ -29,7 +29,7 @@ fn main() {
     for key in ["Mod+M", "Mod+B", "Mod+T"] {
         let key_value = key.parse().unwrap();
         if let Some(bind) = cfg.binds.0.iter().find(|b| b.key == key_value) {
-            if let Action::Spawn(command) = &bind.action {
+            if let Some(Action::Spawn(command)) = bind.press_action() {
                 println!("{key}={}", command.join(" "));
             }
         }
